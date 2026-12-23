@@ -48,9 +48,9 @@ These skills automate the hardest parts of safe publishing. If installed, they'l
 be invoked automatically at the relevant steps:
 
 - **[skill-anonymizer](https://github.com/wan-huiyan/skill-anonymizer)** — Automates Step 0 (client data audit). Three-category scan + git history cleaning.
-  `git clone https://github.com/wan-huiyan/skill-anonymizer.git ~/.claude/skills/skill-anonymizer`
+  `git clone --depth 1 https://github.com/wan-huiyan/skill-anonymizer.git /tmp/skill-anonymizer && mkdir -p ~/.claude/skills && cp -R /tmp/skill-anonymizer/plugins/skill-anonymizer ~/.claude/skills/skill-anonymizer`
 - **[data-provenance-verifier](https://github.com/wan-huiyan/data-provenance-verifier)** — Automates data file verification for skills that ship with datasets.
-  `git clone https://github.com/wan-huiyan/data-provenance-verifier.git ~/.claude/skills/data-provenance-verifier`
+  `git clone --depth 1 https://github.com/wan-huiyan/data-provenance-verifier.git /tmp/data-provenance-verifier && mkdir -p ~/.claude/skills && cp -R /tmp/data-provenance-verifier/plugins/data-provenance-verifier ~/.claude/skills/data-provenance-verifier`
 - **repo-hygiene** — Pre-publish cleanup checklist (stale files, secrets, .gitignore, __pycache__). Run before Step 1.
 - **schliff** — Score skill quality on 7 dimensions (triggers, examples, structure) before investing in packaging. Run before Step 0.
 - **agent-review-panel** — Multi-agent adversarial review for README quality. Already used in Step 6.
@@ -307,8 +307,9 @@ Follow this structure (order matters for first-time visitor conversion):
    /plugin marketplace add {username}/{skill-name}
    /plugin install {skill-name}@{username}-{skill-name}
 
-   # Git clone (always works)
-   git clone https://github.com/{username}/{skill-name}.git ~/.claude/skills/{skill-name}
+   # Without plugins: copy the folder that holds SKILL.md
+   git clone --depth 1 https://github.com/{username}/{repo}.git /tmp/{repo}
+   mkdir -p ~/.claude/skills && cp -R /tmp/{repo}/{path to the folder holding SKILL.md} ~/.claude/skills/{skill-name}
    ```
 
    **Cursor** (Cursor 2.4+, global discovery can be flaky):
@@ -321,12 +322,13 @@ Follow this structure (order matters for first-time visitor conversion):
    npx skills add {username}/{skill-name} --global
 
    # Manual global install
-   git clone https://github.com/{username}/{skill-name}.git ~/.cursor/skills/{skill-name}
+   git clone --depth 1 https://github.com/{username}/{repo}.git /tmp/{repo}
+   mkdir -p ~/.cursor/skills && cp -R /tmp/{repo}/{path to the folder holding SKILL.md} ~/.cursor/skills/{skill-name}
    ```
 
    **IMPORTANT:** `claude install-skill` is NOT a real command. Never use it in READMEs.
    The correct plugin install command is: `claude plugin install <plugin-name>`
-   For git-based installs: `git clone https://github.com/{username}/{skill-name}.git ~/.claude/skills/{skill-name}`
+   For git-based installs, use the clone-and-copy form above: a clone straight into `~/.claude/skills/{skill-name}` only works when SKILL.md is at the repo root.
 5. **Suggested Hook** (if applicable) — skills that benefit from automatic triggering should
    include a ready-to-use hook config. See "Bundling Hooks with Skills" below.
 6. **What You Get** — concrete, tangible outputs
@@ -440,7 +442,7 @@ heuristics, and injects a `/squash` suggestion if the score is 60+.
 For skills that produce visual output (HTML slides, diagnostics, reports):
 
 1. Create demo HTML at `docs/demo-{name}.html` using a **generic use case**
-   (SaaS churn, e-commerce conversion — NOT university enrollment, specific client names)
+   (SaaS churn, e-commerce conversion — never your own work's domain or a client's name)
 2. Install puppeteer and screenshot:
 ```bash
 cd /tmp/{repo} && npm install puppeteer
@@ -724,7 +726,7 @@ PR may come from any fork. Don't guess — look it up:
 ```bash
 # Step 1: Find which fork and branch the PR comes from
 gh api repos/{owner}/{repo}/pulls/{num} --jq '.head.repo.full_name, .head.ref'
-# Output: wan-huiyan/field-notes
+# Output: wan-huiyan/forked-skill
 #         fix/installation-guide
 
 # Step 2: Clone THAT FORK (not the upstream repo)

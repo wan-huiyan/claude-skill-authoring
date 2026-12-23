@@ -42,19 +42,19 @@ Read the skill's SKILL.md and all files in references/. Search for these categor
 - **API keys or tokens** — even placeholder-looking ones
 
 ### Category B: Quasi-Identifiers (anonymize with relative terms)
-- **Exact currency amounts** — £297K, $1.2M, €45K
+- **Exact currency amounts** — £123K, $4.5M, €67K
   - Replace with relative terms: "a significant uplift", "~30% improvement"
   - Or use illustrative generic amounts: "e.g., $50K-200K depending on scale"
-- **Exact p-values from specific analyses** — p=0.039, p=0.114
+- **Exact p-values from specific analyses** — p=0.012, p=0.34
   - Replace with ranges: "p < 0.05", "p worsened ~3x"
-- **Exact dates from specific engagements** — "the Feb 27 - Mar 2 campaign"
+- **Exact dates from specific engagements** — "the 3-6 June campaign"
   - Replace with generic: "a 4-day campaign window"
-- **Correlation values from specific datasets** — r=0.885 for a specific metric
+- **Correlation values from specific datasets** — r=0.91 for a specific metric
   - Keep if they illustrate a general pattern; remove the variable name if identifying
 
 ### Category C: Contextual Identifiers (judge case by case)
 - **Industry-specific details** that narrow to a single company
-- **Geographic specifics** — "London-based footwear retailer" → "a retailer"
+- **Geographic specifics** — "a Leeds-based toy shop" → "a retailer"
 - **Exact team sizes, revenue ranges** that identify the client
 - **Specific product categories** if they're identifying
 
@@ -68,8 +68,8 @@ DIRECT IDENTIFIERS (must remove):
   SKILL.md:338 — "BrandX" (client brand name, 4 occurrences)
 
 QUASI-IDENTIFIERS (should anonymize):
-  SKILL.md:635 — "p from 0.047 to 0.096" (exact p-values from engagement)
-  SKILL.md:164 — "£64K (+36%)" (exact amount, percentage is OK to keep)
+  SKILL.md:635 — "p from 0.011 to 0.022" (exact p-values from engagement)
+  SKILL.md:164 — "£12K (+10%)" (exact amount, percentage is OK to keep)
 
 CONTEXTUAL (your call):
   SKILL.md:190 — "a mid-size retailer" (narrows the industry)
@@ -86,15 +86,15 @@ removing identifying specifics:
 **Good replacements:**
 - `"BrandX"` → `"the retailer"` or `"the client"`
 - `"acme-prod-123"` → `"your-project-id"`
-- `"£176K"` → `"a moderate uplift"` or `"~$150K (illustrative)"`
-- `"p=0.039"` → `"p < 0.05"`
-- `"the paid metric had r=0.885"` → `"the paid channel metric had high correlation (r > 0.8)"`
+- `"£123K"` → `"a moderate uplift"` or `"~$150K (illustrative)"`
+- `"p=0.012"` → `"p < 0.05"`
+- `"the paid metric had r=0.91"` → `"the paid channel metric had high correlation (r > 0.8)"`
 
 **Bad replacements (lose instructional value):**
-- `"p worsened from 0.047 to 0.096"` → `"p worsened"` (loses the magnitude)
+- `"p worsened from 0.011 to 0.022"` → `"p worsened"` (loses the magnitude)
   - Better: `"p worsened ~2x (from significant to non-significant)"`
-- `"removing a correlated covariate increased effect by 36%"` → `"removing a covariate helped"`
-  - Better: `"removing the contaminated covariate increased the effect estimate by ~30-40%"`
+- `"removing a correlated covariate increased effect by 10%"` → `"removing a covariate helped"`
+  - Better: `"removing the contaminated covariate increased the effect estimate by ~10%"`
 
 Save the replacement rules to a file for git-filter-repo:
 
@@ -102,7 +102,7 @@ Save the replacement rules to a file for git-filter-repo:
 # replacements.txt (for git-filter-repo --replace-text)
 client_brand==>the client
 project-id-12345==>your-project-id
-£176K==>a moderate uplift
+£123K==>a moderate uplift
 ```
 
 ## Step 3: Apply to Current Files
@@ -171,5 +171,5 @@ to purge cached objects.
 
 The methodology is the asset; the specific numbers are the liability. A skill that says
 "removing a contaminated covariate improved p by ~2x" is just as instructional as one
-that says "removing the correlated covariate improved p from 0.142 to 0.060" — but only
+that says "removing the correlated covariate improved p from 0.200 to 0.100" — but only
 the first is safe to publish.

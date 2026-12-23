@@ -1,41 +1,17 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "wan-huiyan-skill-authoring",
-  "description": "End-to-end toolkit for authoring, publishing, syncing, auditing, and diagnosing Claude Code skills. Bundles five complementary plugins covering the full skill lifecycle.",
+  "description": "Retired. One troubleshooting note is left; the other skills now live in their own repos.",
   "owner": {
     "name": "Huiyan Wan",
     "url": "https://github.com/wan-huiyan"
   },
   "plugins": [
     {
-      "name": "publish-skill",
-      "source": "./plugins/publish-skill",
-      "description": "Publish Claude Code skills to GitHub and awesome-claude-skills lists with hard-won lessons encoded. Bundled from wan-huiyan/publish-skill.",
-      "version": "2.1.0"
-    },
-    {
-      "name": "skill-sync",
-      "source": "./plugins/skill-sync",
-      "description": "Keep locally installed Claude Code skills in sync with their GitHub repos. Bundled from wan-huiyan/skill-sync.",
-      "version": "1.1.0"
-    },
-    {
-      "name": "skill-portfolio-audit",
-      "source": "./plugins/skill-portfolio-audit",
-      "description": "Run a full quality audit across a portfolio of Claude Code skills and implement all findings. Orchestrates agent-review-panel \u2192 plan-review-integrator \u2192 parallel subagent implementation. Bundled from wan-huiyan/skill-portfolio-audit.",
-      "version": "1.1.0"
-    },
-    {
-      "name": "skill-anonymizer",
-      "source": "./plugins/skill-anonymizer",
-      "description": "Scan Claude Code skills for client-specific data and anonymize for safe sharing. Bundled from wan-huiyan/skill-anonymizer.",
-      "version": "1.1.0"
-    },
-    {
       "name": "skill-trigger-eval-subprocess-blindness",
       "source": "./plugins/skill-trigger-eval-subprocess-blindness",
-      "description": "Diagnose 0% recall results from skill-creator's trigger evaluation loop. Explains why introspection/audit skills appear to never fire in `run_eval.py`/`run_loop.py` even with perfect descriptions, and how to distinguish subprocess blindness from a genuinely broken description.",
-      "version": "1.0.0"
+      "description": "Why skill-creator's trigger test can report 0% recall: it gives up when Claude calls another tool before the skill.",
+      "version": "1.0.1"
     }
   ]
 }
