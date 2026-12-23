@@ -139,7 +139,8 @@ Standard sections every skill README should have:
 
 - [ ] Badge row (release, Claude Code, license, last-commit)
 - [ ] Problem-first hook (pain → solution)
-- [ ] Install command (`git clone https://github.com/{username}/{skill} ~/.claude/skills/{skill}`)
+- [ ] Install lines that work: a `git clone` straight into `~/.claude/skills/{skill}` installs nothing when
+      SKILL.md is under `plugins/`; copy the folder that holds SKILL.md instead
 - [ ] Quick Start with realistic example
 - [ ] Requirements section (Claude Code version + any deps)
 - [ ] Limitations section (what it can't do / when not to use)
