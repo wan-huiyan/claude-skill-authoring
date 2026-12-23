@@ -440,7 +440,7 @@ heuristics, and injects a `/squash` suggestion if the score is 60+.
 For skills that produce visual output (HTML slides, diagnostics, reports):
 
 1. Create demo HTML at `docs/demo-{name}.html` using a **generic use case**
-   (SaaS churn, e-commerce conversion — NOT university enrollment, specific client names)
+   (SaaS churn, e-commerce conversion — never your own work's domain or a client's name)
 2. Install puppeteer and screenshot:
 ```bash
 cd /tmp/{repo} && npm install puppeteer
